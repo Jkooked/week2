@@ -45,7 +45,6 @@ public class Product {
         this.stockQuantity = stockQuantity;
     }
 
-    // Methods
     public boolean isInStock() {
         return stockQuantity > 0;
     }
