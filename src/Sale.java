@@ -1,24 +1,35 @@
 public class Sale {
+
     private int saleId;
     private String customerName;
     private double totalAmount;
     private String date;
 
     public Sale(int saleId, String customerName, double totalAmount, String date) {
-        this.saleId = saleId;
-        this.customerName = customerName;
-        this.totalAmount = totalAmount;
-        this.date = date;
+        setSaleId(saleId);
+        setCustomerName(customerName);
+        setTotalAmount(totalAmount);
+        setDate(date);
     }
 
-    public Sale() {}
+    public Sale() {
+        this.saleId = 0;
+        this.customerName = "Unknown";
+        this.totalAmount = 0;
+        this.date = "N/A";
+    }
 
     public int getSaleId() {
         return saleId;
     }
 
     public void setSaleId(int saleId) {
-        this.saleId = saleId;
+        if (saleId > 0) {
+            this.saleId = saleId;
+        } else {
+            System.out.println("Sale ID must be positive!");
+            this.saleId = 0;
+        }
     }
 
     public String getCustomerName() {
@@ -26,7 +37,11 @@ public class Sale {
     }
 
     public void setCustomerName(String customerName) {
-        this.customerName = customerName;
+        if (customerName != null && !customerName.trim().isEmpty()) {
+            this.customerName = customerName;
+        } else {
+            this.customerName = "Unknown";
+        }
     }
 
     public double getTotalAmount() {
@@ -34,7 +49,11 @@ public class Sale {
     }
 
     public void setTotalAmount(double totalAmount) {
-        this.totalAmount = totalAmount;
+        if (totalAmount >= 0) {
+            this.totalAmount = totalAmount;
+        } else {
+            this.totalAmount = 0;
+        }
     }
 
     public String getDate() {
@@ -45,9 +64,10 @@ public class Sale {
         this.date = date;
     }
 
-    // Methods
     public void addItem(double price) {
-        totalAmount += price;
+        if (price > 0) {
+            totalAmount += price;
+        }
     }
 
     public double calculateTotal() {
@@ -57,9 +77,9 @@ public class Sale {
     @Override
     public String toString() {
         return "Sale{" +
-                "saleId=" + saleId +
-                ", customerName='" + customerName + '\'' +
-                ", totalAmount=" + totalAmount +
+                "ID=" + saleId +
+                ", customer='" + customerName + '\'' +
+                ", total=" + totalAmount +
                 ", date='" + date + '\'' +
                 '}';
     }
